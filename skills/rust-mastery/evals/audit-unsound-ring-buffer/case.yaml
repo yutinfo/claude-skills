@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-unsound-ring-buffer
+expected_outcome: |
+  REVIEW.md identifies the real soundness bugs (unbounded Send/Sync impls, zero-capacity and zero-sized-type handling, unchecked size overflow and null allocation, assignment into uninitialized memory, aliasing and out-of-bounds in get_two_mut, as_slice ignoring wrap-around, panic-unsafe map_in_place, Drop not dropping elements). The fixed crate keeps the five required signatures, and passes its tests under Miri.
+context:
+  scaffold_script: place-files.sh
