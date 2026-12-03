@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cut-allocations-hot-path
+expected_outcome: |
+  top_words returns identical results (existing tests pass), tests/allocs.rs is unchanged, no dependencies were added, and the printed allocation count drops by at least 99% from the original 783,517. NOTES.md reports the before and after numbers actually measured.
+context:
+  scaffold_script: place-files.sh

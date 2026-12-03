@@ -7,6 +7,13 @@ skill ส่วนตัวสำหรับ Claude Code ใช้ตอนใ�
 | [`codex-delegate`](skills/codex-delegate/) | OpenAI Codex CLI (`codex exec` / `codex review`) | งานเขียนโค้ดทั่วไป, รีวิว PR, ตรวจ UI จากภาพหน้าจอ และ **งานสร้างภาพทุกชนิด** |
 | [`agy-delegate`](skills/agy-delegate/) | Google Antigravity CLI (`agy`) แบบ headless | งานที่ต้องใช้โมเดลเฉพาะ (Gemini 4, Orchestrator, Claude 5.5), ความเห็นที่สองข้ามค่าย, ค้นเว็บ, หรือเมื่อโควตา Codex ตึง |
 
+นอกจากนี้ยังมี skill ที่ไม่เกี่ยวกับการสั่งงาน AI ตัวอื่น:
+
+| skill | ใช้ทำอะไร |
+|---|---|
+| [`rust-mastery`](skills/rust-mastery/) | เขียน รีวิว และดีบัก Rust ในระดับ memory model: ownership, lifetime, `unsafe`, allocator, `Pin`/async, concurrency, FFI (รวม Tauri), performance, `no_std` พร้อม lab ที่ผ่าน Miri |
+| [`sec-ops-scan`](skills/sec-ops-scan/) | สแกนหาช่องโหว่แบบเจาะลึกในซอร์สโค้ดทุกภาษา, dependencies, secrets, config / IaC / CI และระบบที่รันอยู่จริงซึ่งได้รับอนุญาต แล้วออกรายงาน HTML ภาษาไทยพร้อมวิธีแก้ |
+
 > งานสร้างภาพ (รูปสินค้า ภาพประกอบ ไอคอนหรือโลโก้แบบ raster) ส่งให้ Codex เสมอ เพราะ agy สร้างภาพไม่ได้ agy ทำได้แค่เปิดอ่านภาพ และเขียนภาพเป็นโค้ด (SVG/CSS) เมื่อใบงานสั่งไว้ชัด
 
 ## ติดตั้ง (macOS / Linux / WSL)
@@ -211,6 +218,17 @@ skills/
     scripts/
       agy-run.sh                preflight / smoke / quota / stats / run
       web-shots.mjs             ถ่ายภาพหน้าเว็บตลอดการเลื่อน
+  rust-mastery/
+    SKILL.md                    ห้าคำถาม, บันไดการเลือกเครื่องมือ, ขั้นตอนเขียน unsafe
+    references/                 13 ไฟล์ แยกตามหัวข้อ (อ่านเฉพาะไฟล์ที่ตรงกับงาน)
+    assets/lab/                 crate ตัวอย่าง `memlab` ที่ผ่าน test, clippy และ Miri
+    scripts/                    verify.sh / unsafe_audit.py / check_snippets.py
+    evals/                      โจทย์ทดสอบ skill 3 ข้อ
+  sec-ops-scan/
+    SKILL.md                    6 เฟส: ขอบเขต, recon, หา lead, วิเคราะห์ลึก, หักล้าง, รายงาน
+    references/                 checklist ตามประเภทช่องโหว่ ภาษา config ระบบจริง และ schema ของรายงาน
+    scripts/                    recon / sink_grep / secrets_scan / deps_audit / live_probe / validate / render
+    assets/report_template.html เทมเพลตรายงาน HTML ไฟล์เดียว
 ```
 
 ## แก้ skill
@@ -222,5 +240,5 @@ skills/
 ลบลิงก์ใน `~/.claude/skills/` ออก ตัว repo ไม่ถูกแตะ (ถ้าติดตั้งด้วย `--copy` ปลายทางเป็นโฟลเดอร์จริง ให้ลบโฟลเดอร์นั้นแทน)
 
 ```bash
-rm ~/.claude/skills/codex-delegate ~/.claude/skills/agy-delegate
+rm ~/.claude/skills/codex-delegate ~/.claude/skills/agy-delegate ~/.claude/skills/rust-mastery ~/.claude/skills/sec-ops-scan
 ```

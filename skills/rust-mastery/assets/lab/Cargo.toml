@@ -1,0 +1,14 @@
+[package]
+name = "memlab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Miri-verified reference implementations for the rust-mastery skill"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "allow"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"

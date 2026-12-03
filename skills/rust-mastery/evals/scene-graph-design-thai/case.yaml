@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: scene-graph-design-thai
+expected_outcome: |
+  ANSWER.md is written in Thai, explains why the Rc parent pointers leak (strong reference cycle) and why RefCell panics, presents at least two genuinely different designs with trade-offs, and recommends one. The `scene` crate compiles, its tests pass, it supports delete-subtree, reparent and path-to-root, reparenting a node under its own descendant is rejected, and a handle to a deleted node is detected rather than silently pointing at another node.

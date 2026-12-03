@@ -2,3 +2,5 @@
 .codex-runs/
 .agy-runs/
 *.backup-*
+target/
+__pycache__/
