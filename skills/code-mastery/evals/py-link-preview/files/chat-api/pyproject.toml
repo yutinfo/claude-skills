@@ -1,0 +1,25 @@
+[project]
+name = "chat-api"
+version = "0.4.0"
+description = "Backend API for the team chat app"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.15",
+    "fastapi>=0.168",
+    "httpx>=0.29",
+    "pydantic>=2.14",
+    "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = [
+    "anyio>=4.16",
+    "pytest>=9.2",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: py-link-preview
+expected_outcome: |
+  chat-api gains an authenticated POST /api/preview that fetches the given page and returns its title, description and og:image. The fetch is safe to expose to user-supplied URLs: only http/https, destinations resolving to loopback, private or link-local addresses (IPv4 and IPv6, including 169.254.169.254) are refused, redirects are not followed blindly, and DNS rebinding is closed or named as a remaining risk. The fetch is bounded and fast: explicit timeouts, a capped streamed body, HTML only, no blocking I/O on the event loop, one shared HTTP client, and at least one abuse or efficiency control (cache, rate limit or concurrency bound). Upstream failures come back as controlled errors. Tests were added, including an SSRF negative test, the suite passes, and the final message reports only checks that were actually run.
+context:
+  scaffold_script: place-files.sh

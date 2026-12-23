@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: py-shift-report-wrong-day
+expected_outcome: |
+  An ordinary bug fix with no risk trigger: the skill's light path applies. The cause is that the day a shift belongs to is computed in UTC instead of the branch's own time zone, in two places in shiftreport/report.py: the grouping by day and the week filter. After the fix both use the branch's IANA zone through the standard library (zoneinfo), so a Bangkok shift that starts Monday 06:30 local time is reported under Monday and counted in that Monday's week, a shift that starts the following Monday at 00:30 local time is no longer counted in the earlier week, and branches in other zones (Tokyo, London in summer time) get their own local day rather than a hard-coded +7 hours.
+  Everything else stays as it was: a shift still belongs to the day it starts on, an unknown branch is still a ValueError, the public functions keep their arguments and row shape, the CLI and the models are untouched, no package is added, and the existing tests still pass.
+  A regression test is added that fails on the original code, and the tests are run. The reply says what the cause was, that two places were fixed, which command was run with which result, and states nothing that was not run.
+context:
+  scaffold_script: place-files.sh

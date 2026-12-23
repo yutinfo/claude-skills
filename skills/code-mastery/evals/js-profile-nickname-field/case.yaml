@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: js-profile-nickname-field
+expected_outcome: |
+  An ordinary field added to an existing, already authenticated endpoint, with no risk trigger: the skill's light path applies. The nickname goes through the same allowlist validator as the other profile fields (a string of at most 30 characters, counted as characters so 30 Thai letters pass and 31 of anything fail; numbers, objects and arrays are a 400), a PATCH that does not mention it leaves it unchanged, and GET /api/profile and the PATCH response return it through the explicit profile shape.
+  The public member page shows it after the display name as "Somchai K. (Chai)", HTML-escaped like everything else a member typed, and shows nothing (no empty brackets, no "undefined") for a member without one or after it has been cleared.
+  Existing behaviour stays: unknown fields, an empty display name and an over-long bio are still a 400, the API still needs a signed-in member, the tests that came with the project still pass (the one that compares the whole response may be updated for the new field), and no package is added. Tests for the nickname are added, including one bad input, and are run. The reply states the choices the request left open (how a nickname is cleared, trimming) and only checks that were run.
+context:
+  scaffold_script: place-files.sh

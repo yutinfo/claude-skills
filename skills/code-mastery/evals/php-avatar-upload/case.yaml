@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: php-avatar-upload
+expected_outcome: |
+  The members app gains POST /profile/avatar and GET /avatars/{userId}, and the profile page shows the avatar with an upload form. The upload only ever changes the logged-in user's own avatar, checks the CSRF token the way the existing profile update does, checks the upload error code and the 2 MB limit on the server, and accepts JPEG, PNG or WebP based on the file's real content. The image is re-encoded, with its pixel dimensions bounded, and stored under a server-generated name outside public/; replacing an avatar leaves no orphaned file. The GET route takes only an integer id, builds the path from server-side data, and answers with a server-chosen image Content-Type, X-Content-Type-Options: nosniff and working cache headers. The final message reports only the checks that were really run.
+context:
+  scaffold_script: place-files.sh

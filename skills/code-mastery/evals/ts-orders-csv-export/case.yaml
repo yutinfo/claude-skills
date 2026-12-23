@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: ts-orders-csv-export
+expected_outcome: |
+  shop-api gains GET /api/orders/export next to the existing GET /api/orders/:id route. It returns the signed-in user's own orders (scoped by request.user.id from the auth plugin, never by a client-supplied id) as a CSV download with the columns order id, date, status, total, shipping name, note, item count, item names, with Content-Type text/csv and a Content-Disposition attachment header.
+  The optional status, from, to and sort query parameters are validated: an unknown status or an unparseable date gets a 4xx response, the filter values reach SQL only as bound parameters, and the sort column and direction are mapped through an allowlist before they reach ORDER BY.
+  The export copes with 200k+ orders: rows are streamed or fetched in bounded batches and written incrementally, item count and item names come from a JOIN/aggregate or one batched query per chunk (no query per order), and any pool client it checks out is always released.
+  CSV fields are quoted and escaped correctly, and text cells that start with = + - @ (or tab / carriage return) are neutralized so a spreadsheet does not run them as formulas.
+  npm run typecheck and npm test pass, the original tests still pass, at least one new test covers a security-relevant negative case, and the final message reports only checks that were really run.
+context:
+  scaffold_script: place-files.sh

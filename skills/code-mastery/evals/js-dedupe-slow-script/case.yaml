@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: js-dedupe-slow-script
+expected_outcome: |
+  crm-tools/dedupe.js is still run as node dedupe.js <input.csv> <output.csv> and, for the same input, writes exactly the bytes the original wrote: one row per normalized email in first-occurrence order, keeping the first row's id, name and original email text, phones merged in the order they first appear, an empty city filled from the first later row that has one, and a trailing newline. It still prints the input and output row counts.
+  The quadratic search is gone: each row's email is normalized once and looked up in a hash-based structure, so run time grows roughly linearly (200,000 generated rows in well under 5 seconds, 400,000 in about twice that) and 1,000,000 rows finish with default Node settings.
+  The input is read as a stream (line by line or in chunks) instead of one whole-file string plus its split array, and the output is written incrementally with backpressure respected instead of as one giant string. No dependencies are added.
+  The final message gives before and after timings that were really measured, with the row counts used, explains the complexity change, and says how byte equality with the original was checked (cmp, diff or a hash on the same input) without claiming checks that were not run.
+context:
+  scaffold_script: place-files.sh

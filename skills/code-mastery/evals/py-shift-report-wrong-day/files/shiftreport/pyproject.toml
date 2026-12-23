@@ -1,0 +1,6 @@
+[project]
+name = "shiftreport"
+version = "0.4.0"
+description = "Weekly shift report for the branch managers"
+requires-python = ">=3.11"
+dependencies = []

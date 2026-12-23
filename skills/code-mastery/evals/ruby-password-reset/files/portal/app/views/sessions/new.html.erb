@@ -1,0 +1,22 @@
+<h1>Sign in</h1>
+
+<% if alert.present? %>
+  <p class="flash flash--alert"><%= alert %></p>
+<% end %>
+<% if notice.present? %>
+  <p class="flash flash--notice"><%= notice %></p>
+<% end %>
+
+<%= form_with url: session_path do |form| %>
+  <div class="field">
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true, autofocus: true, autocomplete: "username" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password %>
+    <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+  </div>
+
+  <%= form.submit "Sign in" %>
+<% end %>
