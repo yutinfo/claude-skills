@@ -113,6 +113,14 @@ What the four catch that is easy to miss:
 - **`check_snippets.py` only parses what this machine can parse.** Java blocks need JDK 21 or newer (an older JDK is not used at all); Kotlin, C#, Dart, Elixir and SQL blocks get a lexical check only. Read the `skip` column before calling the snippets verified.
 - **A new tripwire** goes into the pack for its language with a bad and a good sample (`scripts/tripwires/README.md`). The engine refuses a pattern that can backtrack catastrophically; rewrite the pattern, do not raise the limit.
 
+## The description
+
+The `description` line in `SKILL.md` decides when the skill loads, and a loaded skill costs tokens on every turn. It is written to trigger on work that touches a risk trigger, on reviews and on architecture questions, and to stay out of ordinary changes, where the evals showed no gain in quality. When you edit it:
+
+- **The first 30 characters carry the scope.** A session with many skills installed shows a shortened list: each skill's name and roughly the first 30 characters of its description. Keep `Security, speed and architecture`, or words that do the same job, at the very start. An opening such as "Mastery-level programming" reads as "any coding task", and "Risky code changes" lost the performance and architecture requests when it was tested.
+- **Test both forms.** Give Haiku and Sonnet a skill list with the description in full, and one with every description cut to about 30 characters, plus requests that should and should not trigger, and count how often `code-mastery` is picked. Include requests whose risk is not named (an admin search box, a data export). A live check with `claude -p` (the `run_eval.py` script of the skill-creator skill) is better when the CLI is signed in.
+- The line must stay a single plain YAML value of at most 1024 characters, without `: `, ` #` or angle brackets; `check_skill.py` enforces this.
+
 ## Evals
 
 `evals/` holds thirteen cases across languages (the layout `claude plugin eval` reads). Ten are full-path cases: each touches a risk trigger, or is a review or an architecture question. Three are tagged `light` in `case.yaml`: ordinary changes that touch no risk trigger (a bug fix, a field added to an existing endpoint, a command-line option). Each was run on Haiku and Sonnet with and without the skill while the skill was written; rerun them after a substantial edit and compare against the previous pass rates. A change that helps one case and hurts two is a regression.

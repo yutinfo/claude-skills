@@ -13,7 +13,7 @@ skill ส่วนตัวสำหรับ Claude Code ใช้ตอนใ�
 |---|---|
 | [`rust-mastery`](skills/rust-mastery/) | เขียน รีวิว และดีบัก Rust ในระดับ memory model: ownership, lifetime, `unsafe`, allocator, `Pin`/async, concurrency, FFI (รวม Tauri), performance, `no_std` พร้อม lab ที่ผ่าน Miri |
 | [`sec-ops-scan`](skills/sec-ops-scan/) | สแกนหาช่องโหว่แบบเจาะลึกในซอร์สโค้ดทุกภาษา, dependencies, secrets, config / IaC / CI และระบบที่รันอยู่จริงซึ่งได้รับอนุญาต แล้วออกรายงาน HTML ภาษาไทยพร้อมวิธีแก้ |
-| [`code-mastery`](skills/code-mastery/) | เขียน แก้ รีวิว และออกแบบโค้ดโดยยึด security และ performance เป็นหลัก ในทุกภาษาหลัก (Rust, JS/TS, Go, PHP, Java, Kotlin, Python, Ruby, C#, Swift, Dart, C/C++, Elixir, shell, SQL): ขั้นตอน 6 ขั้น กฎ 36 ข้อ ไฟล์อ้างอิงรายภาษาและรายหัวข้อ แนวทางเลือกสถาปัตยกรรม (MVC, layered, Clean/Hexagonal, vertical slice, modular monolith) และ framework พร้อมสคริปต์ตรวจโค้ด เขียนให้ Haiku และ Sonnet ทำตามได้ |
+| [`code-mastery`](skills/code-mastery/) | งานโค้ดที่พลาดแล้วแพง (ล็อกอินและสิทธิ์ เงิน อัปโหลดไฟล์ query งานพร้อมกัน ข้อมูลขนาดใหญ่) รวมถึงรีวิวและออกแบบ โดยยึด security และ performance เป็นหลัก ในทุกภาษาหลัก (Rust, JS/TS, Go, PHP, Java, Kotlin, Python, Ruby, C#, Swift, Dart, C/C++, Elixir, shell, SQL): ขั้นตอน 6 ขั้น กฎ 36 ข้อ ไฟล์อ้างอิงรายภาษาและรายหัวข้อ แนวทางเลือกสถาปัตยกรรม (MVC, layered, Clean/Hexagonal, vertical slice, modular monolith) และ framework พร้อมสคริปต์ตรวจโค้ด เขียนให้ Haiku และ Sonnet ทำตามได้ |
 
 > งานสร้างภาพ (รูปสินค้า ภาพประกอบ ไอคอนหรือโลโก้แบบ raster) ส่งให้ Codex เสมอ เพราะ agy สร้างภาพไม่ได้ agy ทำได้แค่เปิดอ่านภาพ และเขียนภาพเป็นโค้ด (SVG/CSS) เมื่อใบงานสั่งไว้ชัด
 
