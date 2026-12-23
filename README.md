@@ -235,7 +235,7 @@ skills/
     SKILL.md                    ขั้นตอน 6 ขั้น, กฎ 36 ข้อ (S1–S20 security, P1–P16 performance), แผนที่ไฟล์อ้างอิง
     references/                 15 ไฟล์รายหัวข้อ และ lang/ 14 ไฟล์รายภาษา (อ่านเฉพาะไฟล์ที่ตรงกับงาน)
     scripts/                    detect_stack.py / self_check.py + tripwires/ / check_skill.py / check_snippets.py
-    evals/                      โจทย์ทดสอบ skill 10 ข้อ
+    evals/                      โจทย์ทดสอบ skill 13 ข้อ
     MAINTAINING.md              กติกาสำหรับคนที่จะแก้ skill นี้
 ```
 

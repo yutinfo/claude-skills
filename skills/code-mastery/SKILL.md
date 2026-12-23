@@ -7,13 +7,54 @@ description: Mastery-level programming with security and performance first, in a
 
 Production code has to be **correct, secure, and fast enough — in that order, and with proof**. The failures that hurt are rarely exotic: an ownership check nobody wrote, a query assembled from a string, a table loaded whole into memory, a network call with no timeout, a "tested" that was never run. They happen because a requirement the user never stated was never asked about.
 
-This skill does the asking. It gives you a six-step procedure, 36 numbered rules (S1–S20 security, P1–P16 performance), and reference files you open only when the task needs them. Reply in the user's language (Thai if they wrote Thai); keep code, identifiers and commands in English. The rule IDs are for your own checking and for this skill's files. What you hand to the user (report, review, design document, code comments) says the thing in plain words, without rule IDs, playbook numbers or the names of this skill's files: the reader has never seen them.
+This skill does the asking. It gives you a six-step procedure, 36 numbered rules (S1–S20 security, P1–P16 performance), and reference files you open only when the task needs them. The job is sized first, so that an ordinary change costs little and a risky one gets the whole procedure. Reply in the user's language (Thai if they wrote Thai); keep code, identifiers and commands in English. The rule IDs are for your own checking and for this skill's files. What you hand to the user (report, review, design document, code comments) says the thing in plain words, without rule IDs, playbook numbers or the names of this skill's files: the reader has never seen them.
 
 Paths below are relative to this skill's folder (the one that contains this file). Use its absolute path when you run a script.
 
+## Size the job first
+
+How much of the procedure a change needs depends on what it touches, not on how many lines it is. Size it before you read any reference file, and again whenever the work grows.
+
+| The change | Path |
+|---|---|
+| Rename, comment, copy text, formatting | **Trivial**: fit the project's style, run its formatter, linter and tests (step 5c), one-line report |
+| Touches none of the risk triggers below: a bug fix in existing logic, a field added to an existing form or endpoint, a refactor, a command-line option, a UI adjustment, tests | **Light**: the short path below |
+| Touches a risk trigger | **Full**: all six steps of the procedure. When `references/playbooks.md` has the feature, that playbook and hostile-input tests are mandatory |
+| Review of existing code | Steps 1–3, then `references/review-checklist.md` instead of 4–6. Each finding, small notes included: severity · `file:line` · what is wrong · what an attacker or a load spike can do with it · the fix. A remark you cannot locate or have not re-checked in the code is left out |
+| Architecture or framework advice | Steps 1 and 3, then the architecture files; answer with a recommendation, alternatives and trade-offs |
+
+**Risk triggers.** The change is Full when it adds or alters any of these:
+
+1. **A new way in**: a route, webhook, queue consumer, scheduled job or public command.
+2. **Identity and access**: login, sessions, tokens, passwords, roles, permissions, tenant or owner checks.
+3. **Money, stock, bookings, quotas**, or any other state change that must not happen twice or half-way.
+4. **Outside data used as** a file path or uploaded file, a URL or host to call, a shell command, query text (sort and filter names included), template source, or something to parse or deserialize (import, archive, XML, YAML).
+5. **Shared machinery**: transactions, locks, queues, retries, caches, background jobs, schema migrations, code that runs concurrently.
+6. **Scale**: the request mentions large data, speed, memory, export, import or batch.
+7. **The platform**: cryptography, secrets, dependencies, containers, CI, deployment, or a call to an LLM.
+
+Not sure whether a trigger applies? Then it applies.
+
+### The light path
+
+The 36 rules of step 4 apply in full. What shrinks is the reading and the paperwork.
+
+1. **Orient.** Read the manifest and the two or three files next to your change, and copy how they validate, query, escape, handle errors and test. Run `detect_stack.py` (step 1) only when you cannot tell how the project runs its tests.
+2. **Read no reference file up front.** When a rule applies and you are not sure of the exact API or trap in this language, look it up instead of guessing: list the headings of `references/lang/<language>.md` (`grep -n '^#' <file>`) and read only the part you need.
+3. **Sketch in your head**: what comes from outside, who may call this, how big it can get. An answer that names a risk trigger moves the change to the full path.
+4. **Write** the smallest change that fully meets the need, to the rules of step 4, the way the neighbouring code does it.
+5. **Check.** Add a test for the change and one for an edge or bad input. Run the tripwire scan on what you changed (step 5a) together with the project's tests and its linter or type-checker, in one command where you can, and read the output. Then answer four questions from the code:
+   - Is every value that comes from outside validated and bounded, and are only named fields written?
+   - Does data reach every query, command, path and page as a parameter or through the project's escaping, never by string building?
+   - Is nothing new unbounded: no query or network call inside a loop over data that can grow, no whole-table or whole-file load?
+   - Does every failure have a decided outcome, with nothing internal sent to the client?
+
+   A "no" is fixed now. A "not sure" means the change is not light: take the full path from step 2.
+6. **Report** in three to five lines of plain prose, without headings: what changed and where · each command you ran and its result as printed · every choice the request left open, and anything you did not run. A security or performance decision, when you made one, gets one sentence. The rules for claims in step 6 apply.
+
 ## The procedure
 
-Follow the six steps in order whenever you produce or change code. For a small change they take a minute. Do them anyway: small changes are where the checks get skipped.
+These six steps are the full path: follow them in order for every change that touches a risk trigger. The light path is the same six steps in short form and points back to them.
 
 ### 1. Orient — learn the stack before typing
 
@@ -179,7 +220,7 @@ Work in a scratch copy or clean up afterwards: no dependency folder, build outpu
 
 ### 6. Report with evidence
 
-End with this shape, sized to the task (five lines for a small fix). Fill every heading; a heading with nothing to say gets the one word "none", not a paragraph. Write it for a developer who has never seen this skill: one line per decision, no rule IDs, no checklist table, nothing the code already says.
+On the full path, end with this shape, sized to the task. Fill every heading; a heading with nothing to say gets the one word "none", not a paragraph. Write it for a developer who has never seen this skill: one line per decision, no rule IDs, no checklist table, nothing the code already says.
 
 ```markdown
 **Changed** — what and where (files).
@@ -197,16 +238,6 @@ The report is a set of claims, and the user will act on them:
 - **"All" and "every" need a count**: "6 of the 6 sort keys", not "every combination".
 - **Everything you added beyond the request is listed under Changed**: a lockfile, a migration, a config key, a dependency.
 - **Every interpretation you chose (question 6) is listed under assumptions**, where the user can overrule it.
-
-## How much procedure
-
-| Change | Do |
-|---|---|
-| Rename, comment, copy text, formatting | Step 1 (fit in), step 5c, one-line report |
-| Ordinary feature or bug fix | All six steps |
-| Authentication, permissions, money, files, crypto, multi-tenant data, anything public-facing | All six steps, the matching playbook, and hostile-input tests are mandatory |
-| Review of existing code | Steps 1–3, then `references/review-checklist.md` instead of 4–6. Each finding, small notes included: severity · `file:line` · what is wrong · what an attacker or a load spike can do with it · the fix. A remark you cannot locate or have not re-checked in the code is left out |
-| Architecture or framework advice | Steps 1 and 3, then the architecture files; answer with a recommendation, alternatives and trade-offs |
 
 ## Architecture and frameworks in one table
 
@@ -239,6 +270,7 @@ Correct, then secure, then clear, then fast. A *measured* performance requiremen
 | "The table is small." | In the test database. Bound it anyway. |
 | "A timeout complicates the code." | A missing timeout turns a slow dependency into your outage. |
 | "That is premature optimization." | Removing an N+1 or an O(n²) over growing data is correctness under load. Micro-tuning without a profile is the premature part. |
+| "It's a small change, the light path will do." | Size is what the change touches, not its line count. One new route, one raw query or one file path from outside is the full path. |
 | "I'll add tests later." / "It should work." | A hostile-input test takes minutes now. Run it, or say you did not. |
 | "I'll mention it as a follow-up." | If a rule or playbook line applies, it belongs to the feature. Deferring the session invalidation, the size limit or the ownership check ships the hole. |
 | "There is no toolchain / database here." | Did you look? A version manager, Homebrew or Docker is usually one command away. Code that stays unrun is unverified; say so. |
@@ -270,4 +302,4 @@ Correct, then secure, then clear, then fast. A *measured* performance requiremen
 | `references/supply-chain-deploy.md` | Dependencies, lockfiles, secrets management, containers, CI, configuration, deployment |
 | `references/verification.md` | Tests, fuzzing, static analysis, benchmarks, profilers, load tests — how to prove a claim |
 | `references/review-checklist.md` | Reviewing code: reading order, what to look for, severity, finding format |
-| `references/lang/rust.md` · `javascript-typescript.md` · `go.md` · `php.md` · `java.md` · `kotlin.md` · `python.md` · `ruby.md` · `csharp.md` · `swift.md` · `c-cpp.md` · `dart-flutter.md` · `elixir.md` · `shell.md` | Always, for the language being written: its S / P rule table with exact APIs, traps with bad → good code, frameworks, project layouts, and the commands that verify the work |
+| `references/lang/rust.md` · `javascript-typescript.md` · `go.md` · `php.md` · `java.md` · `kotlin.md` · `python.md` · `ruby.md` · `csharp.md` · `swift.md` · `c-cpp.md` · `dart-flutter.md` · `elixir.md` · `shell.md` | For the language being written (the whole file on the full path, the part you need on the light path): its S / P rule table with exact APIs, traps with bad → good code, frameworks, project layouts, and the commands that verify the work |

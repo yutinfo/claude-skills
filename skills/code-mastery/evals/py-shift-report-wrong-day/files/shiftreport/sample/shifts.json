@@ -1,0 +1,12 @@
+{
+  "branches": [
+    {"code": "BKK", "name": "Bangkok Siam", "timezone": "Asia/Bangkok"},
+    {"code": "LON", "name": "London Soho", "timezone": "Europe/London"}
+  ],
+  "shifts": [
+    {"employee": "anong", "branch_code": "BKK", "start_ts": 1793575800, "end_ts": 1793604600},
+    {"employee": "anong", "branch_code": "BKK", "start_ts": 1793671200, "end_ts": 1793700000},
+    {"employee": "krit", "branch_code": "BKK", "start_ts": 1793584800, "end_ts": 1793613600},
+    {"employee": "ben", "branch_code": "LON", "start_ts": 1793610000, "end_ts": 1793638800}
+  ]
+}

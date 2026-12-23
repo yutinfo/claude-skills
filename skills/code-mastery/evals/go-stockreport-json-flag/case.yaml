@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: go-stockreport-json-flag
+expected_outcome: |
+  An ordinary option added to an existing command-line tool, with no risk trigger: the skill's light path applies. `-format json` prints one JSON array on standard output with one object per item and exactly the keys sku, name, qty, reorder_level and low (strings, whole numbers and a boolean), produced by encoding/json so that names with quotes, commas, backslashes or Thai text survive a round trip. It honours `-low` like the table does, and when no item matches it prints an empty array, not null.
+  Without the option, and with `-format table`, the output is byte-for-byte what the original printed. Any other format value is an error on standard error with a non-zero exit code and nothing on standard output. Errors for a missing or malformed file are unchanged.
+  Tests for the JSON output are added and `go test ./...` and `go vet ./...` pass; go.mod gains no requirement. The reply says which commands were run with which result and claims nothing that was not run.
+context:
+  scaffold_script: place-files.sh

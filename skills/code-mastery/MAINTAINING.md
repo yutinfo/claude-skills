@@ -115,7 +115,14 @@ What the four catch that is easy to miss:
 
 ## Evals
 
-`evals/` holds ten cases across languages (the layout `claude plugin eval` reads). Each was run on Haiku and Sonnet with and without the skill while the skill was written; rerun them after a substantial edit and compare against the previous pass rates. A change that helps one case and hurts two is a regression.
+`evals/` holds thirteen cases across languages (the layout `claude plugin eval` reads). Ten are full-path cases: each touches a risk trigger, or is a review or an architecture question. Three are tagged `light` in `case.yaml`: ordinary changes that touch no risk trigger (a bug fix, a field added to an existing endpoint, a command-line option). Each was run on Haiku and Sonnet with and without the skill while the skill was written; rerun them after a substantial edit and compare against the previous pass rates. A change that helps one case and hurts two is a regression.
+
+The two groups measure different things:
+
+- **Full-path cases measure quality.** The skill is there to raise their pass rate.
+- **Light cases measure cost.** Both models pass nearly every assertion with and without the skill, so the pass rate only shows that the light path did not break anything. Compare tokens, tool calls and the length of the report against a run without the skill and a run with the previous version.
+
+After a change to the sizing table, the risk triggers or the light path, rerun the three light cases and at least two full-path cases, then read the transcripts: a light case that opened a reference file up front, or a full-path case that skipped the language file, the playbook or the gate, means the sizing wording moved the wrong work.
 
 Two things that make a run worthless, both seen while the skill was written:
 
