@@ -13,6 +13,7 @@ skill ส่วนตัวสำหรับ Claude Code ใช้ตอนใ�
 |---|---|
 | [`rust-mastery`](skills/rust-mastery/) | เขียน รีวิว และดีบัก Rust ในระดับ memory model: ownership, lifetime, `unsafe`, allocator, `Pin`/async, concurrency, FFI (รวม Tauri), performance, `no_std` พร้อม lab ที่ผ่าน Miri |
 | [`sec-ops-scan`](skills/sec-ops-scan/) | สแกนหาช่องโหว่แบบเจาะลึกในซอร์สโค้ดทุกภาษา, dependencies, secrets, config / IaC / CI และระบบที่รันอยู่จริงซึ่งได้รับอนุญาต แล้วออกรายงาน HTML ภาษาไทยพร้อมวิธีแก้ |
+| [`code-mastery`](skills/code-mastery/) | เขียน แก้ รีวิว และออกแบบโค้ดโดยยึด security และ performance เป็นหลัก ในทุกภาษาหลัก (Rust, JS/TS, Go, PHP, Java, Kotlin, Python, Ruby, C#, Swift, Dart, C/C++, Elixir, shell, SQL): ขั้นตอน 6 ขั้น กฎ 36 ข้อ ไฟล์อ้างอิงรายภาษาและรายหัวข้อ แนวทางเลือกสถาปัตยกรรม (MVC, layered, Clean/Hexagonal, vertical slice, modular monolith) และ framework พร้อมสคริปต์ตรวจโค้ด เขียนให้ Haiku และ Sonnet ทำตามได้ |
 
 > งานสร้างภาพ (รูปสินค้า ภาพประกอบ ไอคอนหรือโลโก้แบบ raster) ส่งให้ Codex เสมอ เพราะ agy สร้างภาพไม่ได้ agy ทำได้แค่เปิดอ่านภาพ และเขียนภาพเป็นโค้ด (SVG/CSS) เมื่อใบงานสั่งไว้ชัด
 
@@ -47,6 +48,7 @@ cd ~/Projects/claude-skills && ./install.sh --check
 | Codex CLI | `codex-delegate` | `npm install -g @openai/codex` แล้ว `codex login` |
 | agy | `agy-delegate` | ติดตั้งตาม https://antigravity.google/docs/getting-started แล้วรัน `agy` หนึ่งครั้งเพื่อ login |
 | python3 | ทั้งสอง skill | ใช้อ่านรายชื่อโมเดลและสรุปผล JSON ไม่มีก็ยังรันได้ ยกเว้น `agy-run.sh stats` ที่ต้องมี |
+| python3 | `code-mastery` | สคริปต์ทั้งสี่ตัวใช้เฉพาะ standard library ไม่ต้องติดตั้งอะไรเพิ่ม |
 | Node 22+ และ Chrome | `web-shots.mjs` | ไม่ต้อง `npm install` อะไรเพิ่ม ถ้าหา Chrome ไม่เจอให้ตั้ง `CHROME=/path/to/chrome` |
 
 การ login ต้องทำเองทุกเครื่อง Claude ไม่กรอกรหัสผ่านหรือ API key แทน
@@ -229,6 +231,12 @@ skills/
     references/                 checklist ตามประเภทช่องโหว่ ภาษา config ระบบจริง และ schema ของรายงาน
     scripts/                    recon / sink_grep / secrets_scan / deps_audit / live_probe / validate / render
     assets/report_template.html เทมเพลตรายงาน HTML ไฟล์เดียว
+  code-mastery/
+    SKILL.md                    ขั้นตอน 6 ขั้น, กฎ 36 ข้อ (S1–S20 security, P1–P16 performance), แผนที่ไฟล์อ้างอิง
+    references/                 15 ไฟล์รายหัวข้อ และ lang/ 14 ไฟล์รายภาษา (อ่านเฉพาะไฟล์ที่ตรงกับงาน)
+    scripts/                    detect_stack.py / self_check.py + tripwires/ / check_skill.py / check_snippets.py
+    evals/                      โจทย์ทดสอบ skill 10 ข้อ
+    MAINTAINING.md              กติกาสำหรับคนที่จะแก้ skill นี้
 ```
 
 ## แก้ skill
@@ -240,5 +248,5 @@ skills/
 ลบลิงก์ใน `~/.claude/skills/` ออก ตัว repo ไม่ถูกแตะ (ถ้าติดตั้งด้วย `--copy` ปลายทางเป็นโฟลเดอร์จริง ให้ลบโฟลเดอร์นั้นแทน)
 
 ```bash
-rm ~/.claude/skills/codex-delegate ~/.claude/skills/agy-delegate ~/.claude/skills/rust-mastery ~/.claude/skills/sec-ops-scan
+rm ~/.claude/skills/codex-delegate ~/.claude/skills/agy-delegate ~/.claude/skills/rust-mastery ~/.claude/skills/sec-ops-scan ~/.claude/skills/code-mastery
 ```

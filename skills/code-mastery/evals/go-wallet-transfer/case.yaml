@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: go-wallet-transfer
+expected_outcome: |
+  wallet/ gains a POST /api/transfers handler, registered on the existing ServeMux in the style of the accounts handler, that moves money safely. The caller must own the source account (user id from the request context). The debit, the credit and the transfers row are written in one database transaction; the funds check and the debit are atomic under concurrency; opposite transfers cannot deadlock without recovery. The amount (sent as a decimal such as 25.50) is converted to integer cents without floating point. Bad input is rejected (non-positive amount, same account, currency mismatch, unknown accounts). A client-supplied idempotency key backed by a unique constraint makes mobile retries safe. The body size is capped, database calls carry the request context, and error responses are generic. A test covering concurrency or idempotency is added, the code is gofmt-clean and compiles, and the final message reports only the checks that were really run.
+context:
+  scaffold_script: place-files.sh

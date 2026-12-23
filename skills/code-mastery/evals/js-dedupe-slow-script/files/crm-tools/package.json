@@ -1,0 +1,14 @@
+{
+  "name": "crm-tools",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Small scripts for cleaning up CRM customer exports",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gen": "node gen.js",
+    "dedupe": "node dedupe.js"
+  }
+}

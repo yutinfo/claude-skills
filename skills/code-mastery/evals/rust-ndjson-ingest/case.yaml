@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: rust-ndjson-ingest
+expected_outcome: |
+  POST /ingest and GET /stats are added to logpipe following the existing conventions. /ingest is protected by the existing ApiKey extractor, accepts the 50 MB+ NDJSON batches deliberately (streamed in bounded memory, or with an explicit limit that fits them) instead of tripping over axum's default 2 MB limit, parses line by line without collecting all records, and borrows fields instead of allocating Strings per line.
+  Bad lines never panic the handler and have a defined result (skipped and counted, or 4xx). Counts are aggregated per request and merged under a short lock (or kept in sharded / lock-free counters), no guard is held across an .await, and the number and size of (service, level) keys is bounded. At least one overload protection (timeout, concurrency limit, load shedding) covers the route.
+  GET /stats returns a snapshot as valid JSON in a fixed shape. Tests cover parsing and aggregation including malformed input, the project compiles with all tests passing, and the final message reports what cargo check / cargo test really printed.
+context:
+  scaffold_script: place-files.sh

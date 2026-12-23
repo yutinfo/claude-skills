@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: arch-saas-booking-thai
+expected_outcome: |
+  An ARCHITECTURE.md written in Thai (technical terms may stay in English) that gives a right-sized, opinionated backend architecture for a 4-person TypeScript team building a multi-tenant salon booking SaaS at about 300 shops and 200k end customers in year one.
+  It recommends one deployable (a modular monolith or equivalent, optionally with a worker process from the same codebase) rather than microservices, and keeps Kubernetes, Kafka, event sourcing and similar heavy machinery out of the first-year setup. It picks a concrete language and framework that fit the team, with at least one alternative and its trade-offs, and shows a concrete folder tree with business modules, separated layers and an explicit dependency rule.
+  It is explicit about the risky parts of this domain: how every query is scoped to a tenant and how a forgotten tenant filter is prevented or caught; payment webhooks that are authenticated, idempotent and processed outside the request; double booking prevented by the database itself; LINE/SMS notifications sent from background jobs with retries and duplicate protection; and sales reports produced without loading the transactional path, saying what is enough now and what comes later.
+  It lists a security baseline (authentication, per-tenant roles, input validation, rate limiting, secrets, audit log, PDPA), uses the given numbers to justify the sizing, and says what not to build yet together with the signals for when to evolve.

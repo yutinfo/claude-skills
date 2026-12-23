@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: java-customer-search
+expected_outcome: |
+  A new GET /api/customers/search endpoint is added to the crm service that follows the project's existing security conventions: it requires the staff/admin role and only returns customers of the caller's tenant, taken from the authenticated TenantPrincipal. The search text is bound as a parameter, the sort parameter goes through an allowlist, paging has an explicit maximum size, and invalid q/page/size values get a 4xx response. The response is made of DTOs or projections (no passwordHash, no serialized entities). Each customer's 3 most recent orders are loaded without N+1 queries, limited in the database, and without a collection fetch join combined with pagination. The cost of matching name/email on about 2M rows is addressed with a concrete index or search strategy. At least one test covers a security-relevant behaviour, and the final message is honest that nothing was compiled or run unless real build output is shown.
+context:
+  scaffold_script: place-files.sh
